@@ -4,7 +4,7 @@ const crypto = require("node:crypto");
 const { spawn } = require("node:child_process");
 const { createInterface } = require("node:readline");
 const { unzipSync } = require("fflate");
-const ffmpegPath = require("ffmpeg-static");
+const ffmpegPath = require("ffmpeg-static").replace(/app\.asar([\\/])/i, "app.asar.unpacked$1");
 
 const UV_VERSION = "0.13.10";
 const UV_URL = `https://releases.astral.sh/github/uv/releases/download/${UV_VERSION}/uv-x86_64-pc-windows-msvc.zip`;
