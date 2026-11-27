@@ -1,5 +1,9 @@
 # MultiDocs2Vox
 
+**Created by Carl Oginski · [COLNAT SOFTWARE LLC](https://colnatsoft.com/)**
+
+MultiDocs2Vox is an independent software showcase project published by COLNAT SOFTWARE LLC. Source code: [GitHub](https://github.com/d3NNEb/MultiDocs2Vox).
+
 **From documents to natural-sounding audio.**
 
 MultiDocs2Vox is a Windows desktop application that converts EPUB books and common text documents into audio using the Kokoro text-to-speech engine locally on your computer. Document contents are not sent to a cloud TTS service.
@@ -69,4 +73,4 @@ Speech synthesis runs locally after first-run setup. The application does not up
 
 ## Credits and licensing
 
-MultiDocs2Vox is released under the MIT License. It uses third-party open-source components and model/voice assets; see THIRD_PARTY_NOTICES.md for the attribution information currently identified. The third-party notice inventory should be reviewed against each packaged release, including bundled binaries and transitive dependencies.
+MultiDocs2Vox is released under the MIT License. Project development and publication are credited to Carl Oginski and COLNAT SOFTWARE LLC. It uses third-party open-source components and model/voice assets; see THIRD_PARTY_NOTICES.md for the attribution information currently identified. The third-party notice inventory should be reviewed against each packaged release, including bundled binaries and transitive dependencies.
