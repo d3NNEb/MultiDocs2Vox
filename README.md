@@ -52,7 +52,7 @@ Download the Windows installer from the [Releases](https://github.com/d3NNEb/Mul
 Requirements: Windows 11 x64, Node.js 22 or later, and npm.
 
 ```powershell
-npm install
+npm ci
 npm run check
 npm run dist
 ```
@@ -61,7 +61,7 @@ The installer is written to dist/. On first launch, the application downloads an
 
 ## Testing status
 
-npm run check runs JavaScript syntax checks and narration-cleanup/paragraph-pause regression tests. The project has not yet been validated against a representative corpus of real-world DOC, DOCX, RTF, PDF, and TXT files or through a packaged Windows installer in this environment. Please test document compatibility with your own sample files and report reproducible issues.
+The Windows NSIS installer has been generated successfully through GitHub Actions and has been installed and launched successfully on a Windows machine. `npm run check` runs JavaScript syntax checks and narration-cleanup/paragraph-pause regression tests. The application has not yet been validated against a representative corpus of real-world DOC, DOCX, RTF, PDF, and TXT files or through a complete end-to-end test of every export format. Please test document compatibility with your own sample files and report reproducible issues.
 
 ## Privacy
 
