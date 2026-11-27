@@ -24,6 +24,15 @@ ipcMain.handle("select-document", async () => {
   return parseDocument(result.filePaths[0]);
 });
 ipcMain.handle("initial-setup-required", async () => isInitialSetupRequired());
+ipcMain.handle("get-app-version", () => app.getVersion());
+ipcMain.handle("open-external", async (_event, url) => {
+  const parsed = new URL(url);
+  if (parsed.protocol !== "https:" || !["colnatsoft.com", "www.colnatsoft.com", "github.com"].includes(parsed.hostname)) {
+    throw new Error("This external link is not allowed.");
+  }
+  await shell.openExternal(parsed.toString());
+  return true;
+});
 ipcMain.handle("tts-test", async () => getVoices());
 ipcMain.handle("preview-voice", async (_event, payload) => previewVoice(payload.settings, payload.text));
 ipcMain.handle("choose-output", async () => { const result = await dialog.showOpenDialog(mainWindow, { title: "Choose audio output folder", properties: ["openDirectory", "createDirectory"] }); return result.canceled ? null : result.filePaths[0]; });
