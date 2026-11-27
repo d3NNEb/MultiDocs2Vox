@@ -243,5 +243,23 @@ $("speed").addEventListener("change", stopVoicePreview);
 
 window.appApi.onEngineProgress(updateSetupProgress);
 
-$("retryEngineBtn").addEventListener("click", () => { $("retryEngineBtn").classList.add("hidden"); initializeEngine(); });
+$("retryEngineBtn").addEventListener("click", () => { $("retryEngineBtn").classList.add("hidden"); initializeEngine();
+
+$("aboutBtn").addEventListener("click", async () => {
+  try {
+    const version = await window.appApi.getAppVersion();
+    $("aboutVersion").textContent = `Version ${version}`;
+    $("aboutDialog").showModal();
+  } catch (error) {
+    $("aboutVersion").textContent = "Version unavailable";
+    $("aboutDialog").showModal();
+  }
+});
+$("closeAboutBtn").addEventListener("click", () => $("aboutDialog").close());
+$("aboutDialog").addEventListener("click", event => {
+  if (event.target === $("aboutDialog")) $("aboutDialog").close();
+});
+document.querySelectorAll("[data-external-url]").forEach(button => {
+  button.addEventListener("click", () => window.appApi.openExternal(button.dataset.externalUrl));
+}); });
 initializeEngine();
