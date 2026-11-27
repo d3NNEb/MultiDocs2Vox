@@ -2,8 +2,8 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const os = require("node:os");
 const { spawn } = require("node:child_process");
-const ffmpegPath = require("ffmpeg-static");
-const ffprobePath = require("ffprobe-static").path;
+const ffmpegPath = require("ffmpeg-static").replace(/app\.asar([\\/])/i, "app.asar.unpacked$1");
+const ffprobePath = require("ffprobe-static").path.replace(/app\.asar([\\/])/i, "app.asar.unpacked$1");
 const { splitText } = require("./narration");
 
 
