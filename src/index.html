@@ -74,7 +74,29 @@
       <div id="resultMessage" class="message"></div>
     </section>
   </main>
-  <footer>MultiDocs2Vox · Local document processing and narration · No cloud TTS subscription</footer>
+  <footer>MultiDocs2Vox · Local document processing and narration · <button id="aboutBtn" class="footer-link" type="button">About</button></footer>
+
+  <dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle">
+    <div class="about-header">
+      <div class="about-brandmark">M2V</div>
+      <div><h2 id="aboutTitle">MultiDocs2Vox</h2><p>From documents to natural-sounding audio.</p></div>
+    </div>
+    <div class="about-version" id="aboutVersion">Version</div>
+    <div class="about-rule"></div>
+    <div class="about-credit">
+      <strong>Created by Carl Oginski</strong>
+      <span>A software project by COLNAT SOFTWARE LLC</span>
+    </div>
+    <div class="about-links">
+      <button type="button" data-external-url="https://colnatsoft.com/">Colnatsoft website <span>↗</span></button>
+      <button type="button" data-external-url="https://github.com/d3NNEb/MultiDocs2Vox">Source code on GitHub <span>↗</span></button>
+      <button type="button" data-external-url="https://github.com/d3NNEb/MultiDocs2Vox/issues">Report an issue <span>↗</span></button>
+      <button type="button" data-external-url="https://github.com/d3NNEb/MultiDocs2Vox/blob/main/LICENSE">MIT License <span>↗</span></button>
+      <button type="button" data-external-url="https://github.com/d3NNEb/MultiDocs2Vox/blob/main/THIRD_PARTY_NOTICES.md">Third-party acknowledgments <span>↗</span></button>
+    </div>
+    <p class="about-privacy">Document processing and speech synthesis run locally after initial setup. Your documents are not sent to a cloud TTS service.</p>
+    <div class="about-actions"><button id="closeAboutBtn" class="primary" type="button">Close</button></div>
+  </dialog>
   <script src="renderer.js"></script>
 </body>
 </html>
