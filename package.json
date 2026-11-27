@@ -1,6 +1,6 @@
 {
   "name": "multidocs2vox",
-  "version": "0.7.6",
+  "version": "0.7.7",
   "description": "Local-first document-to-audio desktop application powered by Kokoro text-to-speech",
   "author": "COLNAT SOFTWARE LLC",
   "license": "MIT",
@@ -51,6 +51,10 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "artifactName": "MultiDocs2Vox-${version}-Setup.${ext}"
-    }
+    },
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**",
+      "node_modules/ffprobe-static/**"
+    ]
   }
 }
