@@ -8,7 +8,7 @@
   "private": true,
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis",
+    "dist": "electron-builder --win nsis --publish never",
     "check": "node --check src/main.js && node --check src/preload.js && node --check src/renderer.js && node --check src/document.js && node --check src/epub.js && node --check src/tts.js && node --check src/export.js && node --check src/text-cleanup.js && node --check src/narration.js && node test/text-cleanup.test.js && node test/paragraph-pauses.test.js"
   },
   "dependencies": {
