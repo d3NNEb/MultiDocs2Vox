@@ -1,7 +1,9 @@
 {
   "name": "multidocs2vox",
   "version": "0.7.6",
-  "description": "Private, local document-to-audio application powered by Kokoro text-to-speech",
+  "description": "Local-first document-to-audio desktop application powered by Kokoro text-to-speech",
+  "author": "d3NNEb",
+  "license": "MIT",
   "main": "src/main.js",
   "private": true,
   "scripts": {
@@ -27,6 +29,7 @@
   "build": {
     "appId": "com.multidocs2vox.app",
     "productName": "MultiDocs2Vox",
+    "copyright": "Copyright © 2026 d3NNEb",
     "files": [
       "src/**/*",
       "package.json",
