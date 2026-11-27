@@ -2,6 +2,8 @@ const { contextBridge, ipcRenderer } = require("electron");
 contextBridge.exposeInMainWorld("appApi", {
   selectDocument: () => ipcRenderer.invoke("select-document"),
   isInitialSetupRequired: () => ipcRenderer.invoke("initial-setup-required"),
+  getAppVersion: () => ipcRenderer.invoke("get-app-version"),
+  openExternal: url => ipcRenderer.invoke("open-external", url),
   testTts: () => ipcRenderer.invoke("tts-test"),
   previewVoice: payload => ipcRenderer.invoke("preview-voice", payload),
   chooseOutput: () => ipcRenderer.invoke("choose-output"),
