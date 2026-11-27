@@ -29,7 +29,7 @@
   "build": {
     "appId": "com.multidocs2vox.app",
     "productName": "MultiDocs2Vox",
-    "copyright": "Copyright © 2026 COLNAT SOFTWARE LLC",
+    "copyright": "Copyright © 2026 d3NNEb",
     "files": [
       "src/**/*",
       "package.json",
