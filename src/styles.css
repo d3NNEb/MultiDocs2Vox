@@ -28,3 +28,25 @@
 @media(max-width:600px){.generation-status{align-items:flex-start;flex-direction:column;gap:6px}}
 
 .preview-controls{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:14px}.preview-actions{display:flex;gap:8px}.preview-controls .message{margin:0;min-height:0}
+
+
+/* About dialog */
+footer{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap}
+.footer-link{height:auto;padding:0;background:none;color:#93c5fd;font:inherit;font-size:inherit;text-decoration:underline;text-underline-offset:3px}
+.about-dialog{width:min(440px,calc(100% - 32px));padding:25px;border:1px solid #334155;border-radius:16px;background:#111827;color:#e5e7eb;box-shadow:0 24px 80px #0009}
+.about-dialog::backdrop{background:#020617bb;backdrop-filter:blur(3px)}
+.about-header{display:flex;align-items:center;gap:14px}
+.about-brandmark{width:48px;height:48px;border-radius:13px;background:#2563eb;display:grid;place-items:center;font-weight:800;color:white;flex:none}
+.about-header h2{font-size:19px;margin:0 0 5px}
+.about-header p{font-size:12px;color:#94a3b8;margin:0}
+.about-version{margin-top:15px;color:#93c5fd;font-size:12px;font-weight:650}
+.about-rule{height:1px;background:#29384d;margin:18px 0}
+.about-credit{display:grid;gap:5px}
+.about-credit strong{font-size:13px}
+.about-credit span{font-size:12px;color:#94a3b8}
+.about-links{display:grid;gap:2px;margin-top:18px}
+.about-links button{height:auto;min-height:37px;padding:8px 0;background:none;color:#bfdbfe;text-align:left;display:flex;justify-content:space-between;border-radius:5px}
+.about-links button:hover{color:#fff;background:#1e293b;padding-left:8px;padding-right:8px}
+.about-links button span{color:#64748b}
+.about-privacy{margin:17px 0 0;padding:12px;border-radius:8px;background:#0b1424;color:#94a3b8;font-size:11px;line-height:1.55}
+.about-actions{display:flex;justify-content:flex-end;margin-top:20px}
