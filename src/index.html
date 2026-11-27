@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; media-src 'self' blob: data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MultiDocs2Vox</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brandmark">M2V</div>
+    <div><h1>MultiDocs2Vox</h1><p>From documents to natural-sounding audio</p></div>
+    <div class="status" id="connectionStatus"><span class="dot"></span> Initializing local engine</div>
+  </header>
+  <main>
+    <section class="panel connection">
+      <div class="section-heading"><div><h2>1. Voice engine</h2></div></div>
+      <div class="settings-grid voice-row">
+        <label>Voice
+          <select id="voiceSelect" disabled><option value="">Preparing voice options…</option></select>
+        </label>
+        <label>Speaking speed <span class="inline-value" id="speedValue">1.00×</span>
+          <input id="speed" type="range" min="0.5" max="2" value="1" step="0.05" disabled>
+        </label>
+      </div>
+      <div class="preview-controls">
+        <div class="preview-actions"><button id="previewBtn" class="secondary" disabled>▶ Preview voice</button><button id="stopPreviewBtn" class="secondary" disabled>Stop</button></div>
+        <audio id="voicePreviewAudio" preload="none"></audio>
+        <div id="previewMessage" class="message" aria-live="polite"></div>
+      </div>
+      <p class="hint hidden" id="firstLaunchHint">First launch downloads the components needed for offline speech generation (about 354 MB). After setup, narration works offline.</p>
+      <div id="setupProgress" class="setup-progress" aria-live="polite">
+        <div class="setup-progress-heading"><strong id="setupTitle">Preparing your local voice engine</strong><strong id="setupPercent">0%</strong></div>
+        <div id="engineProgress" class="engine-progress">Starting first-time setup…</div>
+        <div class="setup-track" role="progressbar" aria-label="Initial setup progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="setupBar"></div></div>
+        <button id="retryEngineBtn" class="secondary hidden">Retry setup</button>
+      </div>
+      <div id="engineReady" class="engine-ready hidden" role="status"><span class="ready-check">✓</span><span><strong>Ready</strong><small>Local speech engine initialized</small></span></div>
+    </section>
+
+    <section class="panel" id="bookPanel" inert>
+      <div class="section-heading"><div><h2>2. Import a document</h2><p>EPUB, TXT, RTF, DOC, DOCX, and PDF.</p></div></div>
+      <button id="chooseBookBtn" class="primary">＋ Import document</button>
+      <div id="bookInfo" class="book-info empty">No document selected yet.</div>
+      <div id="chapterArea" class="chapter-area hidden">
+        <div class="chapter-toolbar"><strong>Sections / chapters</strong><div><button id="selectAllBtn" class="link">Select all</button><button id="selectNoneBtn" class="link">Select none</button></div></div>
+        <div id="chapterList" class="chapter-list"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="createPanel" inert>
+      <div class="section-heading"><div><h2>3. Create audio file</h2></div></div>
+      <div class="output-grid">
+        <label>Output folder
+          <div class="folder-control"><input id="outputDir" readonly placeholder="Choose where to save audio"><button id="chooseOutputBtn" class="secondary">Browse</button></div>
+        </label>
+        <label>Output format
+          <select id="outputFormat">
+            <option value="m4b">M4B audiobook (single file)</option>
+            <option value="single-mp3">Single MP3</option>
+            <option value="chapters">Separate MP3 per chapter</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button id="generateBtn" class="primary" disabled>Create audio file</button>
+        <button id="cancelBtn" class="danger hidden">Cancel</button>
+      </div>
+      <div id="progressWrap" class="generation-status hidden" aria-live="polite">
+        <strong id="progressText">Generating…</strong>
+        <span id="progressDetails">Elapsed: 00:00</span>
+      </div>
+      <div id="resultMessage" class="message"></div>
+    </section>
+  </main>
+  <footer>MultiDocs2Vox · Local document processing and narration · No cloud TTS subscription</footer>
+  <script src="renderer.js"></script>
+</body>
+</html>

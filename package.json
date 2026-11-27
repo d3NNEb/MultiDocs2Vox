@@ -1,0 +1,53 @@
+{
+  "name": "multidocs2vox",
+  "version": "0.7.6",
+  "description": "Private, local document-to-audio application powered by Kokoro text-to-speech",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "check": "node --check src/main.js && node --check src/preload.js && node --check src/renderer.js && node --check src/document.js && node --check src/epub.js && node --check src/tts.js && node --check src/export.js && node --check src/text-cleanup.js && node --check src/narration.js && node test/text-cleanup.test.js && node test/paragraph-pauses.test.js"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.2.5",
+    "ffmpeg-static": "^5.2.0",
+    "fflate": "^0.8.2",
+    "html-to-text": "^9.0.5",
+    "ffprobe-static": "^3.1.0",
+    "@iarna/rtf-to-html": "^1.1.0",
+    "mammoth": "^1.10.0",
+    "pdfjs-dist": "^4.10.38",
+    "word-extractor": "^1.0.4"
+  },
+  "devDependencies": {
+    "electron": "^39.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.multidocs2vox.app",
+    "productName": "MultiDocs2Vox",
+    "files": [
+      "src/**/*",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "worker",
+        "to": "worker",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "MultiDocs2Vox-${version}-Setup.${ext}"
+    }
+  }
+}
